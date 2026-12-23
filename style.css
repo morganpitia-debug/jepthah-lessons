@@ -277,7 +277,7 @@ h1 span {
 }
 
 .lesson-thumbnail {
-  height: 285px;
+  aspect-ratio: 16 / 9;
   position: relative;
   display: grid;
   place-items: center;
@@ -287,35 +287,15 @@ h1 span {
     linear-gradient(145deg, #151b22, #0d1116);
 }
 
-.thumbnail-grid {
+.lesson-cover {
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(0,230,118,.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,230,118,.08) 1px, transparent 1px);
-  background-size: 34px 34px;
-  transform: perspective(300px) rotateX(55deg) scale(1.8);
-  transform-origin: center bottom;
-  opacity: .45;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
 }
-
-.cube {
-  width: 96px;
-  height: 96px;
-  position: relative;
-  transform: rotate(-30deg) skew(10deg);
-  filter: drop-shadow(0 0 26px rgba(0,230,118,.35));
-}
-.cube span {
-  position: absolute;
-  width: 65px;
-  height: 65px;
-  border: 2px solid var(--green);
-  background: rgba(0,230,118,.07);
-}
-.cube span:nth-child(1) { left: 0; top: 0; }
-.cube span:nth-child(2) { left: 26px; top: 16px; }
-.cube span:nth-child(3) { left: 13px; top: 33px; }
 
 .play-badge {
   position: absolute;
@@ -395,10 +375,12 @@ h1 span {
   opacity: 0;
 }
 .modal-panel {
-  width: min(1080px, 100%);
+  width: min(960px, 100%);
+  max-height: calc(100dvh - 48px);
   position: relative;
   z-index: 1;
   padding: 26px;
+  overflow-y: auto;
   border: 1px solid rgba(0,230,118,.18);
   border-radius: 16px;
   background: rgba(17,22,29,.97);
@@ -488,8 +470,8 @@ h1 span {
   bottom: 0;
   padding: 12px 18px 14px;
   background: linear-gradient(transparent, rgba(4,6,7,.92));
-  opacity: 0;
-  transform: translateY(8px);
+  opacity: 1;
+  transform: translateY(0);
   transition: opacity .25s, transform .25s;
 }
 .video-shell:hover .osd-controls,
@@ -611,7 +593,7 @@ h1 span {
   .lesson-content { padding-top: 6vh; }
   .lesson-heading { align-items: flex-start; flex-direction: column; margin-bottom: 30px; }
   .lesson-heading p { margin: 0; }
-  .lesson-thumbnail { height: 230px; }
+  .lesson-thumbnail { aspect-ratio: 16 / 9; }
   .modal { padding: 10px; }
   .modal-panel { padding: 14px; }
   .modal-topbar { margin-bottom: 14px; }
@@ -620,6 +602,17 @@ h1 span {
   .volume-control { display: none; }
   .time-code { min-width: 84px; font-size: 10px; }
   .exit-button { height: 54px; }
+}
+
+@media (max-height: 760px) {
+  .modal { padding: 12px; }
+  .modal-panel {
+    width: min(760px, 100%);
+    max-height: calc(100dvh - 24px);
+    padding: 18px;
+  }
+  .modal-topbar { margin-bottom: 14px; }
+  .exit-button { height: 50px; margin-top: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
