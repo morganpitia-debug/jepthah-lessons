@@ -122,6 +122,7 @@
     timeCode.textContent = `00:00 / ${formatTime(lessonDuration)}`;
     fallback.hidden = true;
     centerPlay.hidden = false;
+    video.dataset.fallbackSource = card.dataset.fallbackSource || '';
     video.src = card.dataset.source;
     video.load();
     modal.hidden = false;
@@ -223,6 +224,12 @@
     centerPlay.hidden = false;
   });
   video.addEventListener('error', () => {
+    const fallbackSource = video.dataset.fallbackSource;
+    if (fallbackSource && video.src !== fallbackSource) {
+      video.src = fallbackSource;
+      video.load();
+      return;
+    }
     fallback.hidden = false;
     centerPlay.hidden = true;
   });
