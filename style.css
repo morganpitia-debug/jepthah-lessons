@@ -46,6 +46,79 @@ button, [role="button"] { -webkit-tap-highlight-color: transparent; }
   pointer-events: none;
 }
 
+.holiday-decor {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.holiday-lights {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(740px, 70vw);
+  height: 34px;
+  display: flex;
+  justify-content: space-between;
+  transform: translateX(-50%);
+}
+
+.holiday-lights::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 100%;
+  height: 14px;
+  border-bottom: 1px solid rgba(255,255,255,.16);
+  border-radius: 0 0 50% 50%;
+}
+
+.holiday-lights span {
+  width: 7px;
+  height: 11px;
+  margin-top: 9px;
+  border-radius: 50% 50% 45% 45%;
+  background: #ff4d57;
+  box-shadow: 0 0 10px rgba(255,77,87,.65);
+  animation: holidayTwinkle 1.8s ease-in-out infinite alternate;
+}
+.holiday-lights span:nth-child(3n + 2) {
+  background: #f9d74d;
+  box-shadow: 0 0 10px rgba(249,215,77,.65);
+  animation-delay: -.6s;
+}
+.holiday-lights span:nth-child(3n) {
+  background: var(--green);
+  box-shadow: 0 0 10px rgba(0,230,118,.65);
+  animation-delay: -1.2s;
+}
+
+.snowfall span {
+  position: absolute;
+  top: -18px;
+  left: 5%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.72);
+  box-shadow: 0 0 7px rgba(255,255,255,.45);
+  animation: snowFall 12s linear infinite;
+}
+.snowfall span:nth-child(2) { left: 14%; animation-duration: 16s; animation-delay: -7s; }
+.snowfall span:nth-child(3) { left: 24%; animation-duration: 11s; animation-delay: -4s; }
+.snowfall span:nth-child(4) { left: 34%; animation-duration: 18s; animation-delay: -12s; }
+.snowfall span:nth-child(5) { left: 44%; animation-duration: 13s; animation-delay: -5s; }
+.snowfall span:nth-child(6) { left: 54%; animation-duration: 17s; animation-delay: -10s; }
+.snowfall span:nth-child(7) { left: 64%; animation-duration: 12s; animation-delay: -8s; }
+.snowfall span:nth-child(8) { left: 73%; animation-duration: 15s; animation-delay: -3s; }
+.snowfall span:nth-child(9) { left: 82%; animation-duration: 19s; animation-delay: -14s; }
+.snowfall span:nth-child(10) { left: 91%; animation-duration: 14s; animation-delay: -9s; }
+.snowfall span:nth-child(11) { left: 68%; animation-duration: 20s; animation-delay: -16s; }
+.snowfall span:nth-child(12) { left: 18%; animation-duration: 14s; animation-delay: -11s; }
+
 .page {
   min-height: 100vh;
   padding: 0 clamp(24px, 5vw, 72px);
@@ -238,6 +311,12 @@ h1 span {
   padding: 8vh 0 80px;
 }
 
+.lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 520px));
+  gap: 28px;
+}
+
 .lesson-heading {
   display: flex;
   justify-content: space-between;
@@ -260,7 +339,7 @@ h1 span {
 }
 
 .lesson-card {
-  width: min(520px, 100%);
+  width: 100%;
   overflow: hidden;
   border: 1px solid rgba(255,255,255,.075);
   border-radius: 14px;
@@ -268,6 +347,12 @@ h1 span {
   cursor: pointer;
   outline: none;
   transition: transform .35s var(--ease), border-color .35s, box-shadow .35s;
+}
+
+.lesson-card.is-pushed,
+button.is-pushed,
+[role="button"].is-pushed {
+  animation: buttonPress .38s var(--ease);
 }
 
 .lesson-card:hover, .lesson-card:focus-visible {
@@ -295,6 +380,54 @@ h1 span {
   display: block;
   object-fit: cover;
   object-position: center;
+}
+
+.part-two-thumbnail {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,77,87,.22), transparent 26%),
+    radial-gradient(circle at 82% 65%, rgba(249,215,77,.18), transparent 30%),
+    linear-gradient(135deg, #182a22, #0a1010 58%, #1b1617);
+}
+
+.part-two-thumbnail::before,
+.part-two-thumbnail::after {
+  content: "";
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  border: 1px solid rgba(0,230,118,.22);
+  transform: rotate(45deg);
+}
+.part-two-thumbnail::before { left: -70px; top: -70px; }
+.part-two-thumbnail::after { right: -80px; bottom: -80px; }
+
+.part-two-art {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #f8fff9;
+  font-size: clamp(24px, 4vw, 46px);
+  font-weight: 900;
+  letter-spacing: -.055em;
+  text-shadow: 0 0 24px rgba(0,230,118,.28);
+}
+.part-two-art b {
+  color: #ff4d57;
+  font-size: .72em;
+  text-shadow: 0 0 18px rgba(255,77,87,.45);
+}
+.holiday-ribbon {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  padding: 7px 10px;
+  border: 1px solid rgba(255,77,87,.45);
+  border-radius: 5px;
+  background: rgba(255,77,87,.12);
+  color: #ff858c;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .18em;
 }
 
 .play-badge {
@@ -388,6 +521,19 @@ h1 span {
   opacity: 0;
   transform: translateY(20px) scale(.97);
 }
+
+.modal-panel::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: conic-gradient(from 180deg, transparent, rgba(0,230,118,.28), transparent 30%, rgba(255,77,87,.16), transparent 65%);
+  opacity: 0;
+}
+.modal.is-open .modal-panel::before {
+  animation: modalGlow 1.2s ease-out;
+}
 .modal.is-open .modal-backdrop { animation: fadeIn .35s forwards; }
 .modal.is-open .modal-panel { animation: modalIn .45s var(--ease) forwards; }
 .modal.is-closing .modal-backdrop { animation: fadeOut .35s forwards; }
@@ -406,6 +552,9 @@ h1 span {
   aspect-ratio: 16 / 9;
   position: relative;
   overflow: hidden;
+  isolation: isolate;
+  contain: paint;
+  transform: translateZ(0);
   border-radius: 10px;
   background: #050607;
 }
@@ -415,6 +564,9 @@ h1 span {
   display: block;
   object-fit: contain;
   background: #050607;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 .video-fallback {
   position: absolute;
@@ -581,8 +733,28 @@ h1 span {
 @keyframes pageIn { from { opacity: 0; transform: translateY(18px); } }
 @keyframes fadeIn { to { opacity: 1; } }
 @keyframes fadeOut { to { opacity: 0; } }
-@keyframes modalIn { to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes modalIn { to { opacity: 1; transform: none; } }
 @keyframes modalOut { to { opacity: 0; transform: translateY(16px) scale(.97); } }
+@keyframes buttonPress {
+  0% { transform: scale(1); }
+  45% { transform: scale(.92); }
+  72% { transform: scale(1.045); }
+  100% { transform: scale(1); }
+}
+@keyframes modalGlow {
+  0% { opacity: 0; transform: scale(.94); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.02); }
+}
+@keyframes holidayTwinkle {
+  from { opacity: .38; transform: scale(.78); }
+  to { opacity: 1; transform: scale(1.12); }
+}
+@keyframes snowFall {
+  0% { transform: translate3d(0,-10vh,0); opacity: 0; }
+  10% { opacity: .8; }
+  100% { transform: translate3d(38px,110vh,0); opacity: .15; }
+}
 
 @media (max-width: 680px) {
   .page { padding: 0 20px; }
@@ -592,6 +764,7 @@ h1 span {
   h1 { font-size: clamp(45px, 14vw, 76px); }
   .lesson-content { padding-top: 6vh; }
   .lesson-heading { align-items: flex-start; flex-direction: column; margin-bottom: 30px; }
+  .lesson-grid { grid-template-columns: 1fr; }
   .lesson-heading p { margin: 0; }
   .lesson-thumbnail { aspect-ratio: 16 / 9; }
   .modal { padding: 10px; }
@@ -602,6 +775,8 @@ h1 span {
   .volume-control { display: none; }
   .time-code { min-width: 84px; font-size: 10px; }
   .exit-button { height: 54px; }
+  .holiday-lights { width: 86vw; }
+  .holiday-lights span:nth-child(even) { display: none; }
 }
 
 @media (max-height: 760px) {
@@ -617,4 +792,5 @@ h1 span {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  .holiday-decor { display: none; }
 }

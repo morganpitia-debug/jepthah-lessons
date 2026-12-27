@@ -4,7 +4,7 @@
   const welcomePage = document.getElementById('welcomePage');
   const lessonPage = document.getElementById('lessonPage');
   const getStarted = document.getElementById('getStarted');
-  const partOneCard = document.getElementById('partOneCard');
+  const lessonCards = [...document.querySelectorAll('.lesson-card')];
   const modal = document.getElementById('videoModal');
   const closeModalButton = document.getElementById('closeModal');
   const exitLessonButton = document.getElementById('exitLesson');
@@ -19,6 +19,10 @@
   const muteButton = document.getElementById('muteButton');
   const speedButton = document.getElementById('speedButton');
   const fullscreenButton = document.getElementById('fullscreenButton');
+  const modalLessonNumber = document.getElementById('modalLessonNumber');
+  const videoTitle = document.getElementById('videoTitle');
+  const videoFallbackTitle = document.getElementById('videoFallbackTitle');
+  const videoFallbackMessage = document.getElementById('videoFallbackMessage');
   const soundToggles = [...document.querySelectorAll('.sound-toggle')];
   const canvas = document.getElementById('particleCanvas');
   const context = canvas.getContext('2d');
@@ -29,6 +33,7 @@
   let closeTimer;
   let controlsTimer;
   let lastFocusedElement;
+  let lessonDuration = 1348;
 
   function ensureAudioContext() {
     if (!audioContext) {
@@ -85,7 +90,13 @@
 
   document.querySelectorAll('button, [role="button"]').forEach((element) => {
     element.addEventListener('mouseenter', () => playTone('hover'));
-    element.addEventListener('click', () => playTone('click'));
+    element.addEventListener('click', () => {
+      playTone('click');
+      element.classList.remove('is-pushed');
+      void element.offsetWidth;
+      element.classList.add('is-pushed');
+      window.setTimeout(() => element.classList.remove('is-pushed'), 380);
+    });
   });
 
   getStarted.addEventListener('click', () => {
@@ -101,8 +112,18 @@
     }, 330);
   });
 
-  function openModal() {
+  function openModal(card) {
     lastFocusedElement = document.activeElement;
+    lessonDuration = Number(card.dataset.duration);
+    modalLessonNumber.textContent = card.dataset.number;
+    videoTitle.textContent = card.dataset.title;
+    videoFallbackTitle.textContent = card.dataset.title;
+    videoFallbackMessage.textContent = `The ${card.dataset.title} video could not be loaded.`;
+    timeCode.textContent = `00:00 / ${formatTime(lessonDuration)}`;
+    fallback.hidden = true;
+    centerPlay.hidden = false;
+    video.src = card.dataset.source;
+    video.load();
     modal.hidden = false;
     modal.classList.remove('is-closing');
     modal.classList.add('is-open');
@@ -126,16 +147,14 @@
     }, 340);
   }
 
-  function activateCard() {
-    openModal();
-  }
-
-  partOneCard.addEventListener('click', activateCard);
-  partOneCard.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      activateCard();
-    }
+  lessonCards.forEach((card) => {
+    card.addEventListener('click', () => openModal(card));
+    card.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openModal(card);
+      }
+    });
   });
   closeModalButton.addEventListener('click', closeModal);
   exitLessonButton.addEventListener('click', closeModal);
@@ -161,7 +180,7 @@
   }
 
   function updateTime() {
-    const duration = Number.isFinite(video.duration) ? video.duration : 1348;
+    const duration = Number.isFinite(video.duration) ? video.duration : lessonDuration;
     const progress = duration ? (video.currentTime / duration) * 100 : 0;
     seekBar.value = String(progress);
     timeCode.textContent = `${formatTime(video.currentTime)} / ${formatTime(duration)}`;
@@ -199,13 +218,17 @@
   video.addEventListener('ended', updatePlayState);
   video.addEventListener('timeupdate', updateTime);
   video.addEventListener('loadedmetadata', updateTime);
+  video.addEventListener('loadeddata', () => {
+    fallback.hidden = true;
+    centerPlay.hidden = false;
+  });
   video.addEventListener('error', () => {
     fallback.hidden = false;
     centerPlay.hidden = true;
   });
 
   seekBar.addEventListener('input', () => {
-    const duration = Number.isFinite(video.duration) ? video.duration : 1348;
+    const duration = Number.isFinite(video.duration) ? video.duration : lessonDuration;
     video.currentTime = (Number(seekBar.value) / 100) * duration;
     updateRangeFill(seekBar);
   });
