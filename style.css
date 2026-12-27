@@ -389,33 +389,6 @@ button.is-pushed,
     linear-gradient(135deg, #182a22, #0a1010 58%, #1b1617);
 }
 
-.part-two-thumbnail::before,
-.part-two-thumbnail::after {
-  content: "";
-  position: absolute;
-  width: 130px;
-  height: 130px;
-  border: 1px solid rgba(0,230,118,.22);
-  transform: rotate(45deg);
-}
-.part-two-thumbnail::before { left: -70px; top: -70px; }
-.part-two-thumbnail::after { right: -80px; bottom: -80px; }
-
-.part-two-art {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  color: #f8fff9;
-  font-size: clamp(24px, 4vw, 46px);
-  font-weight: 900;
-  letter-spacing: -.055em;
-  text-shadow: 0 0 24px rgba(0,230,118,.28);
-}
-.part-two-art b {
-  color: #ff4d57;
-  font-size: .72em;
-  text-shadow: 0 0 18px rgba(255,77,87,.45);
-}
 .holiday-ribbon {
   position: absolute;
   top: 18px;
